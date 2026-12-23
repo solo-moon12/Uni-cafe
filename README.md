@@ -218,13 +218,14 @@ This project demonstrates practical application of:
 - Improve sales analytics and reporting.
 - Add more advanced inventory notifications.
 - Improve the user interface and responsiveness.
+- finish the UI of other apps and models.
 - Deploy the application to a production server.
 
 ## Author
 
 **Solomon Mehabew**
 
-Computer Science Student | Python Developer
+Software Engineering Student | Python Developer
 
 GitHub: [@solo-moon12](https://github.com/solo-moon12)
 
