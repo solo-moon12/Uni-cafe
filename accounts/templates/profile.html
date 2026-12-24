@@ -1,0 +1,88 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>My Profile</h1>
+            <p>Manage your account information.</p>
+        </div>
+    </header>
+
+    <section class="profile-card">
+        {% load static %}
+
+        <div class="profile-avatar">
+            {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}"
+                     alt="Profile Picture">
+            {% else %}
+                <img src="{% static 'images/pp.jpg' %}" alt="not working">
+            {% endif %}
+        </div>
+
+        <div class="profile-information">
+
+            <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
+
+            <p class="profile-username">
+                @{{ request.user.username }}
+            </p>
+
+            <div class="profile-role">
+                {% for group in request.user.groups.all %}
+                    {{ group.name|title }}
+                {% empty %}
+                    No role assigned
+                {% endfor %}
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <h3>Personal Information</h3>
+
+            <div class="profile-detail">
+                <span>Username</span>
+                <strong>{{ request.user.username }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>First Name</span>
+                <strong>{{ request.user.first_name|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Last Name</span>
+                <strong>{{ request.user.last_name|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Email</span>
+                <strong>{{ request.user.email|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Phone Number</span>
+                <strong>{{ profile.phone_number|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Account Created</span>
+                <strong>{{ request.user.date_joined|date:"M d, Y" }}</strong>
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'edit_profile' %}" class="profile-edit-btn">Edit Profile</a>
+            <a href="#" class="profile-password-btn">Change Password</a>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

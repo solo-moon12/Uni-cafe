@@ -1,0 +1,112 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Uni Cafe{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">☕</span>
+                Uni Cafe
+            </a>
+
+            <div class="nav-links">
+                
+                
+
+                {% if request.user.is_authenticated %}
+                
+                    {% if request.user.is_superuser %}
+                         <a href="{% url 'admin:index' %}">Admin Panel</a>
+                    {% else %}
+                        {% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' %}
+                            <a href="{% url 'menu_list' %}">Menu</a>
+                        {% endif %}
+
+                        <a href="{% url 'profile' %}">My Profile</a>
+
+                        {% if user.groups.all.0.name == 'customer' %}
+                            <a href="{% url 'customer_dashboard' %}">Home</a>
+
+                        {% elif user.groups.all.0.name == 'waiter' %}
+                            <a href="{% url 'waiter_dashboard' %}">Home</a>
+
+                        {% elif user.groups.all.0.name == 'cashier' %}
+                            <a href="{% url 'cashier_dashboard' %}">Home</a>
+
+                        {% elif user.groups.all.0.name == 'kitchen' %}
+                            <a href="{% url 'kitchen_dashboard' %}">Home</a>
+
+                        {% elif user.groups.all.0.name == 'owner' %}
+                            <a href="{% url 'owner_dashboard' %}">Home</a>
+                        {% endif %}
+                    
+                    {% endif %}
+                        
+
+                            <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                                {% csrf_token %}
+                                <button type="submit" class="logout-btn">
+                                    Logout
+                                </button>
+                            </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}" class="nav-register">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>☕ Uni Cafe</h3>
+            <p>Fresh food, great coffee, and a better campus experience.</p>
+            <p>&copy; {% now "Y" %} Uni Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

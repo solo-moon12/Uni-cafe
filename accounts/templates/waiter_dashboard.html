@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Waiter Dashboard</h1>
+            <p>Welcome, {{ request.user.username }}</p>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Active Orders</h3>
+            <p>{{ active_orders|default:0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Orders</h3>
+            <p>{{ pending_orders|default:0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Ready Orders</h3>
+            <p>{{ ready_orders|default:0 }}</p>
+        </div>
+
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Waiter Operations</h2>
+
+        <div class="dashboard-links">
+
+            <a href="{% url 'create_order' %}" class="dashboard-link">
+                <h3>Create Order</h3>
+                <p>Take a new customer order.</p>
+            </a>
+
+            <a href="{% url 'order_list' %}" class="dashboard-link">
+                <h3>View Orders</h3>
+                <p>Check and update customer orders.</p>
+            </a>
+
+            <a href="{% url 'table_list' %}" class="dashboard-link">
+                <h3>Tables</h3>
+                <p>View table availability.</p>
+            </a>
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}

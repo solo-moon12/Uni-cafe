@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Ingredient Management</h1>
+            <p>Monitor ingredients, quantities and stock levels.</p>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+
+        <h2>All Ingredients</h2>
+
+        <div class="ingredient-table-wrapper">
+
+            <table class="ingredient-table">
+
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Minimum Stock</th>
+                        <th>Price</th>
+                        <th>Stock Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for ingredient in ingredients %}
+
+                    <tr>
+                        <td>{{ ingredient.name }}</td>
+                        <td>{{ ingredient.quantity }}</td>
+                        <td>{{ ingredient.unit }}</td>
+                        <td>{{ ingredient.min_stock }}</td>
+                        <td>{{ ingredient.price }}</td>
+
+                        <td>
+                            {% if ingredient.quantity <= ingredient.min_stock %}
+                                <span class="stock-low">Low Stock</span>
+                            {% else %}
+                                <span class="stock-available">Available</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="empty-ingredients">
+                            No ingredients have been added yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

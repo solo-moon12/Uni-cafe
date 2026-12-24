@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Hello, {{ request.user.username }}!</h1>
+            <p>Welcome to our university cafe.</p>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <h2>What would you like today?</h2>
+
+        <div class="dashboard-links">
+
+            <a href="{% url 'menu_list' %}" class="dashboard-link">
+                <h3>Explore Menu</h3>
+                <p>Discover our food and drinks.</p>
+            </a>
+
+            <a href="{% url 'create_order' %}" class="dashboard-link">
+                <h3>Place an Order</h3>
+                <p>Choose your favorite items.</p>
+            </a>
+
+            <a href="{% url 'my_orders' %}" class="dashboard-link">
+                <h3>My Orders</h3>
+                <p>View your previous orders.</p>
+            </a>
+
+            <a href="{% url 'payment_list' %}" class="dashboard-link">
+                <h3>Payment History</h3>
+                <p>Review your payment transactions.</p>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Recent Orders</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.order_date }}</td>
+                        <td>{{ order.status }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">You haven't placed any orders yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

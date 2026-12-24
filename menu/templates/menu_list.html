@@ -1,0 +1,169 @@
+ 
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="menu-page">
+
+    <!-- Menu Header -->
+    <header class="menu-header">
+        <div>
+            <h1>Explore Our Menu</h1>
+            <p>Discover delicious meals and refreshing drinks at Uni Cafe.</p>
+        </div>
+    </header>
+
+
+    <!-- Search Bar -->
+    <section class="menu-search">
+
+        <form method="GET" action="{% url 'menu_list' %}">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search for food or drinks..."
+                value="{{ request.GET.q|default:'' }}"
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Categories -->
+    <section class="menu-category-section">
+
+        <h2>Categories</h2>
+
+        <div class="menu-category-links">
+
+            <a href="{% url 'menu_list' %}" class="category-link">
+                All
+            </a>
+
+            {% for category in categories %}
+
+                <a href="?category={{ category.id }}" class="category-link">
+                    {{ category.name }}
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Menu Items -->
+    <section class="menu-items-section">
+
+        <div class="menu-section-heading">
+            <h2>Our Food & Drinks</h2>
+            <p>Choose your favorite item.</p>
+        </div>
+
+
+        <div class="menu-items-grid">
+
+            {% for item in menu_items %}
+
+                <div class="menu-card">
+
+                    <div class="menu-card-image">
+
+                        {% if item.image %}
+
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}">
+
+                        {% else %}
+
+                            <div class="menu-image-placeholder">
+                                <span>☕</span>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="menu-card-content">
+
+                        <div class="menu-card-top">
+
+                            <span class="menu-item-category">
+                                {{ item.category.name }}
+                            </span>
+
+                            {% if item.is_available %}
+
+                                <span class="menu-available">
+                                    Available
+                                </span>
+
+                            {% else %}
+
+                                <span class="menu-unavailable">
+                                    Unavailable
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <h3>{{ item.name }}</h3>
+
+                        <p class="menu-item-description">
+                            {{ item.description|default:"Deliciously prepared at Uni Cafe." }}
+                        </p>
+
+
+                        <div class="menu-card-footer">
+
+                            <span class="menu-item-price">
+                                {{ item.price }} Birr
+                            </span>
+
+                            {% if item.is_available %}
+
+                                <button type="button" class="menu-add-btn">
+                                    Add to Cart
+                                </button>
+
+                            {% else %}
+
+                                <button type="button" class="menu-add-btn" disabled>
+                                    Unavailable
+                                </button>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="menu-empty">
+
+                    <h3>No menu items found</h3>
+
+                    <p>There are currently no available items to display.</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

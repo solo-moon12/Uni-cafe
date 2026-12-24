@@ -1,0 +1,68 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Order Management</h1>
+            <p>View and manage customer orders.</p>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+
+        <h2>All Orders</h2>
+
+        <div class="order-table-wrapper">
+
+            <table class="order-table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Order Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.customer }}</td>
+                        <td>{{ order.order_date|date:"M d, Y" }}</td>
+
+                        <td>
+                            <span class="order-status">
+                                {{ order.status|title }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="empty-orders">
+                            No orders have been placed yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

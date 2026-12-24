@@ -1,0 +1,102 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Edit Profile</h1>
+            <p>Update your personal and account information.</p>
+        </div>
+    </header>
+
+    <section class="profile-card">
+
+        <div class="profile-information">
+
+            <h2>Account Information</h2>
+            <p>Change your personal details below.</p>
+
+            <div class="profile-divider"></div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <h3>Personal Information</h3>
+
+                <div class="profile-detail">
+                    <label for="{{ user_form.first_name.id_for_label }}">
+                        First Name
+                    </label>
+                    {{ user_form.first_name }}
+                    {{ user_form.first_name.errors }}
+                </div>
+
+                <div class="profile-detail">
+                    <label for="{{ user_form.last_name.id_for_label }}">
+                        Last Name
+                    </label>
+                    {{ user_form.last_name }}
+                    {{ user_form.last_name.errors }}
+                </div>
+
+                <div class="profile-detail">
+                    <label for="{{ user_form.username.id_for_label }}">
+                        Username
+                    </label>
+                    {{ user_form.username }}
+                    {{ user_form.username.errors }}
+                </div>
+
+                <div class="profile-detail">
+                    <label for="{{ user_form.email.id_for_label }}">
+                        Email
+                    </label>
+                    {{ user_form.email }}
+                    {{ user_form.email.errors }}
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <h3>Additional Information</h3>
+
+                <div class="profile-detail">
+                    <label for="{{ profile_form.phone_number.id_for_label }}">
+                        Phone Number
+                    </label>
+                    {{ profile_form.phone_number }}
+                    {{ profile_form.phone_number.errors }}
+                </div>
+
+                <div class="profile-detail">
+                    <label for="{{ profile_form.profile_picture.id_for_label }}">
+                        Profile Picture
+                    </label>
+                    {{ profile_form.profile_picture }}
+                    {{ profile_form.profile_picture.errors }}
+                </div>
+
+                <div class="profile-actions">
+
+                    <button type="submit" class="profile-edit-btn">
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'profile' %}"
+                       class="profile-password-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

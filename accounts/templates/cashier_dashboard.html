@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Cashier Dashboard</h1>
+            <p>Welcome, {{ request.user.username }}</p>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Today's Orders</h3>
+            <p>{{ total_orders|default:0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Payments</h3>
+            <p>{{ pending_payments|default:0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Payments</h3>
+            <p>{{ completed_payments|default:0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Today's Transactions</h3>
+            <p>{{ transaction_count|default:0 }}</p>
+        </div>
+
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Cashier Operations</h2>
+
+        <div class="dashboard-links">
+
+            <a href="{% url 'order_list' %}" class="dashboard-link">
+                <h3>View Orders</h3>
+                <p>Check customer orders and their status.</p>
+            </a>
+
+            <a href="{% url 'payment_list' %}" class="dashboard-link">
+                <h3>Payments</h3>
+                <p>Process and review customer payments.</p>
+            </a>
+
+            <a href="{% url 'make_payment' %}" class="dashboard-link">
+                <h3>Make Payment</h3>
+                <p>Record a payment for an order.</p>
+            </a>
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Owner Dashboard</h1>
+            <p>Welcome, {{ request.user.username }}</p>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Orders</h3>
+            <p>{{ total_orders|default:0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Today's Sales</h3>
+            <p>{{ daily_sales|default:0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Revenue</h3>
+            <p>{{ total_revenue|default:0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Low Stock Items</h3>
+            <p>{{ low_stock_count|default:0 }}</p>
+        </div>
+
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Business Management</h2>
+
+        <div class="dashboard-links">
+            <a href="{% url 'menu_list' %}" class="dashboard-link">
+                <h3>Menu Management</h3>
+                <p>Manage menu items, prices and categories.</p>
+            </a>
+
+            <a href="{% url 'order_list' %}" class="dashboard-link">
+                <h3>Orders</h3>
+                <p>View and manage customer orders.</p>
+            </a>
+
+            <a href="{% url 'payment_list' %}" class="dashboard-link">
+                <h3>Payments</h3>
+                <p>Monitor payments and transactions.</p>
+            </a>
+
+            <a href="{% url 'ingredient_list' %}" class="dashboard-link">
+                <h3>Inventory</h3>
+                <p>Manage ingredients and suppliers.</p>
+            </a>
+
+        </div>
+    </section>
+    <section class="dashboard-section">
+
+        <h2>Reports & Analytics</h2>
+
+        <div class="dashboard-links">
+
+            <a href="{% url 'daily_sales' %}" class="dashboard-link">
+                <h3>Daily Sales</h3>
+                <p>View the cafe's daily sales information.</p>
+                
+            </a>
+
+            <a href="{% url 'low_stock' %}" class="dashboard-link">
+                <h3>Low Stock</h3>
+                <p>Check ingredients that need restocking.</p>
+               
+            </a>
+
+            <a href="{% url 'popular_items' %}" class="dashboard-link">
+                <h3>Popular Items</h3>
+                <p>See the best-selling menu items.</p>
+                
+            </a>
+
+            <a href="{% url 'revenue' %}" class="dashboard-link">
+                <h3>Revenue</h3>
+                <p>Review payments and total revenue.</p>
+                
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}
